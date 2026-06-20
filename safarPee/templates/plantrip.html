@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Safar-PE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    {% load static %}
+<link rel="stylesheet" href="{% static 'plantrip.css' %}">
+</head>
+  <body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.7/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" id="nav">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="{% url 'index' %}" id="Safar">Safar-पे</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <div id="sg">
+            <ul class="navbar-nav me-auto mb-0 ">
+              <li class="nav-item ms-3">
+                <a class="nav-link active" aria-current="page" href="{% url 'index' %}" id="Home">Home</a>
+              </li>
+              <li class="nav-item ms-3">
+                <a class="nav-link active" href="{% url 'about' %}">About</a>
+              </li>
+              <li class="nav-item ms-3">
+                <form action="{% url 'description' %}" method="POST">
+                  {% csrf_token %}
+                  <button type="submit" class="nav-link active btn btn-link p-0" id="view" style="text-decoration: none; margin-top:10%;" >
+                    Description
+                  </button>
+                </form>
+              </li>
+              <li class="nav-item ms-3">
+                <a class="nav-link active" href="{% url 'converter' %}"  data-bs-toggle="tooltip" data-bs-placement="top"
+                data-bs-custom-class="custom-tooltip"
+                data-bs-title="Convert ur currency"> Converter ₹</a>
+              </li>
+
+              
+            </div>
+            {% if request.session.is_logged_in %}
+            <div style="margin-left:25%;">
+              <ul class="navbar-nav" >
+                <li class="nav-item dropdown">
+                    <button class="btn btn-dark dropdown-toggle" id="para" data-bs-toggle="dropdown" aria-expanded="false" >
+                        Welcome, {{ request.session.username }}!
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-dark">
+                        <li>
+                            <form action="{% url 'logout' %}" method="POST">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-secondary btn-sm" style="margin-left:30%;">Logout</button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+          <div>
+            {% else %}
+            <div class="btn-group" role="group" aria-label="Basic example">
+              <button type="button" class="btn btn-secondary" id="bt1" onclick="location.href='{% url 'login' %}'">Login</button>
+              <button type="button" class="btn btn-secondary" id="bt2" onclick="location.href='{% url 'signup' %}'">Sign Up</button>  
+            </div>
+            {% endif %}
+
+
+          </div>
+        </div>
+      </nav>  
+      <style>
+        .custom-tooltip {
+          --bs-tooltip-bg: var(--bd-violet-bg);
+          --bs-tooltip-color: var(--bs-white);
+        }
+      </style>
+      {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show mt-3" style="margin-top : 0%; width:95%; margin-left:2%;" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+{% if users %}
+          {% for user in users %}
+              <div class="col-md-10" style="margin-top:1%; margin-left: 5%;">
+                  <div class="card p-3 d-flex align-items-center flex-row" style="margin-left:10%;">
+                    <span class="me-auto" style="font-size:20px;">#  {{ user.userid }} {{ user.name }}</span>
+                    <form action="{%url 'dopay' %}" method="POST">
+                      {% csrf_token %}
+                      {% if user.userid == admin %}
+                        <button id="admin-{{ admin }}" class="btn btn-dark ">
+                          Settle UP
+                        </button>
+                      {% endif %}
+                    </form>
+                    <button style="margin-right:25px; margin-left:25px;" id="add-{{ user.userid }}" >
+                        <img src="{% static 'add.png' %}" alt="Button Image" width="30" height="30">
+                    </button>
+                    {% if user.balance > 0 %}
+                    <form action="{% url 'transaction' %}" method="POST">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-success" id="pay-{{user.userid}}" >PAY</button>
+                    </form>
+                      {% else %}
+                      <form action="{%url 'gettrans' %}" method="POST">
+                        {% csrf_token %}
+                      <button type="submit" class="btn btn-success" id="pay-{{user.userid}}" >GET</button>
+                      </form>
+                      {%endif%}
+                  </div>
+              </div> 
+              <br>
+          {% endfor %}
+{%elif pay%}
+<div id="container1">
+  <table class="table" id="payTable">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Amount</th>
+        <th>Action</th> 
+      </tr>
+    </thead>
+    <tbody>
+        {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-success alert-dismissible fade show mt-3" style="margin-top : 0%; width:95%; margin-left:2%;" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+      <form action="{% url 'payto' %}" method="POST">
+        {% csrf_token %}
+        {% for i in pay %}
+        <input type="hidden" name="payid" value="{{ i.payid }}">
+        <input type="hidden" name="fromUserId" value="{{ i.fromUserId }}">
+        <input type="hidden" name="toUserId" value="{{ i.toUserId }}">
+        <input type="hidden" name="amount" value="{{ i.amount }}">
+        <tr>
+        <th scope="row">{{ i.payid }}</th>
+        <td>{{ i.fromUserId }}</td>
+        <td>{{ i.toUserId }}</td>
+        <td>{{ i.amount }}</td>
+        <td><button type="submit" class="btn btn-success">PAY</button></td>
+        </tr>
+        {% endfor %}
+      </form>
+    </tbody>
+  </table>
+</div>
+
+<div style="display:flex; justify-content: space-evenly; padding-left:5%; padding-top:5%; padding-right:5%;">
+  <div class="card" style="width: 40rem; height:18rem; background-color: #f0f0f0; box-shadow: 0 4px 8px rgba(0,0,0,0.2); border-radius: 10px; "> <!-- Add red border for visibility -->
+    <div class="card-body">
+      <h3 style="text-align: center; padding-bottom:5%;">
+        SafarPE 
+        <img src="{% static 'wallet (1).png' %}" alt="Wallet" style="height: 30px;">
+      </h3>       
+        <div class="card" style="width: 35rem; height: 4rem; display: flex;align-items: center; padding-left: 10%;  background-color: white;">
+            <div style=" font-size: 1.3rem; margin-top:2%; text-align: left;">
+              {% if wallet %} Wallet ₹ {{ wallet }}
+            {% else %}
+              <p> Wallet is empty </p>
+            {% endif %}             
+            </div>
+        </div>
+      
+    </div>
+  </div>
+</div>
+
+
+{%elif get%}
+<div id="container2">
+  <table class="table" id="payTable">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">From</th>
+        <th scope="col">To</th> 
+        <th scope="col">Amount</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <form action="{% url 'gettrans' %}" method="POST">  
+        {% csrf_token %}
+        {% for i in get %}
+          <tr>
+            <input type="hidden" name="payid" value="{{ i.payid }}">
+            <input type="hidden" name="fromUserId" value="{{ i.fromUserId }}">
+            <input type="hidden" name="toUserId" value="{{ i.toUserId }}">
+            <input type="hidden" name="amount" value="{{ i.amount }}">
+            <th scope="row">{{ i.payid }}</th>
+            <td>{{ i.fromUserId }}</td>
+            <td>{{ i.toUserId }}</td>
+            <td>{{ i.amount }}</td>
+            <td><button class="btn btn-secondary" id="payto" disabled>GET</button></td>
+            
+          </tr>
+        {% endfor %}
+      </form>
+    </tbody>
+  </table>
+</div>
+
+<div style="display:flex; justify-content: space-evenly; padding-left:2.5%; padding-top:5%; padding-right:5%;">
+  <div class="card" style="width: 40rem; height:18rem; background-color: #f0f0f0; box-shadow: 0 4px 8px rgba(0,0,0,0.2); border-radius: 10px; "> <!-- Add red border for visibility -->
+    <div class="card-body">
+      <h3 style="text-align: center; padding-bottom:5%;">
+        SafarPE 
+        <img src="{% static 'wallet (1).png' %}" alt="Wallet" style="height: 30px;">
+      </h3>       
+        <div class="card" style="width: 35rem; height: 4rem; display: flex;align-items: center; padding-left: 10%;  background-color: white;">
+            <div style=" font-size: 1.3rem; margin-top:2%; text-align: left;">
+              Wallet ₹{% if wallet %}{{ wallet }}
+            {% else %}
+              <p>No wallet in context</p>
+            {% endif %}             
+            </div>
+        </div>
+        <div style="margin-top:5%; display:flex; justify-content: flex-end; margin-right:8%;">
+          <button type="button" class="btn btn-primary" style="margin-right:2%;"> History </button>
+          <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#myModal">Add To Wallet</button>
+        </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="myModalLabel">Add amount</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        This is your modal content.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+
+{% else %}
+<div class="alert alert-success alert-dismissible fade show mt-3" style="margin-top : 0%; width:95%; margin-left:2%;" role="alert">
+  Add payments and Settle Up!!!
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+
+<table class="table" id="payTable" style="width:75%; margin-left:10%;">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">From</th>
+      <th scope="col">To</th> 
+      <th scope="col">Amount</th>
+     
+    </tr>
+  </thead>
+  <tbody>
+    <th scope="row">-</th>
+    <td>-</td>
+    <td>-</td>
+    <td>-</td>
+  </tbody>
+</table>
+
+<div style="display:flex; justify-content: space-evenly; padding-left:5%; padding-top:5%; padding-right:5%;">
+  <div class="card" style="width: 40rem; height:15rem; background-color: #f0f0f0; box-shadow: 0 4px 8px rgba(0,0,0,0.2); border-radius: 10px; "> <!-- Add red border for visibility -->
+    <div class="card-body">
+      <h3 style="text-align: center; padding-bottom:5%;">
+        SafarPE 
+        <img src="{% static 'wallet (1).png' %}" alt="Wallet" style="height: 30px;">
+      </h3>       
+        <div class="card" style="width: 35rem; height: 4rem; display: flex;align-items: center; padding-left: 10%;  background-color: white;">
+            <div style=" font-size: 1.3rem; margin-top:2%; text-align: left;">
+              {% if wallet %} Wallet ₹ {{ wallet }}
+            {% else %}
+              <p> Wallet is empty </p>
+            {% endif %}             
+            </div>
+        </div>
+        <div style="margin-top:5%; display:flex; justify-content: flex-end; margin-right:8%;">
+          <button type="button" class="btn btn-primary" style="margin-right:2%;"> History </button>
+          <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#myModal">Add To Wallet</button>
+        </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="myModal" tabindex="-1" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="myModalLabel">Add amount</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        This is your modal content.
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+    <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        <img src="..." class="rounded me-2" alt="..." style="width:20px; height:20px;">
+        <strong class="me-auto">Safar-Pe</strong>
+        <small>Just now</small>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">
+        Enjoy payements with unlimited payments!!
+      </div>
+    </div>
+  </div>
+       
+{% endif %}
+{% if balance%}
+{% for i in balance %}
+<div style="display:flex; justify-content: space-evenly; padding-left:5%; padding-right:5%;">
+  <div class="card" style="width: 18rem; height:12rem; background-color: #f0f0f0; box-shadow: 0 4px 8px rgba(0,0,0,0.2); border-radius: 10px;">
+   
+    <div class="card-body ">
+      <h5 class="card-title" style="text-align: center; font-size: 1.5rem; font-weight: 400;">BALANCE</h5>
+      <h5 style="font-size: 2.5rem; font-weight: 400; padding-top:10%; text-align: center;">{{ i.balance }}</h5>
+     
+    </div>
+  </div><div class="card" style="width: 18rem; height:12rem; background-color: #f0f0f0; box-shadow: 0 4px 8px rgba(0,0,0,0.2); border-radius: 10px;">
+    
+    <div class="card-body">
+      <h5 class="card-title"style="text-align: center; font-size: 1.5rem; font-weight: 400;">EXPENSE</h5>
+      <h5 style="font-size: 2.5rem; font-weight: 400; padding-top:10%; text-align: center;">{{ i.indiexp }}</h5>
+      
+    </div>
+  </div><div class="card" style="width: 18rem;  height:12rem; background-color: #f0f0f0; box-shadow: 0 4px 8px rgba(0,0,0,0.2); border-radius: 10px;">
+   
+    <div class="card-body">
+      <h5 class="card-title" style="text-align: center; font-size: 1.5rem; font-weight: 400;">TOTAL EXPENSE</h5>
+      <h5 style="font-size: 2.5rem; font-weight: 400; padding-top:10%; text-align: center;">{{ i.totalexp }}</h5>
+      
+    </div>
+  </div>
+</div>
+{%endfor%}
+{%endif%} ''
+
+  {% comment %} moddal for add expense {% endcomment %}
+  <div class="modal fade" id="addpay" tabindex="-1" aria-labelledby="expModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form action="{% url 'add' %}" method="POST">
+          {% csrf_token %}
+        <div class="modal-body">
+            <div class="mb-3">
+              <label for="exampleInput1" class="form-label">ADD</label>
+              <input type="text" class="form-control" id="exampleInput1" name="amount" aria-describedby="emailHelp" placeholder="ENTER AMOUNT">
+            </div>
+            <br>
+            <div class="mb-3 mt-1">
+              
+              <label for="exampleFormControlTextarea1" class="form-label">Example textarea</label>
+              <textarea class="form-control" id="exampleFormControlTextarea1" rows="3" name="area" placeholder="Add the description"></textarea>
+              
+            </div>
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Select</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <label for="exampleInput1" class="form-label">Split Between</label>
+                      {% for user in users%}
+                      <tr>
+                      <th scope="row">{{user.userid}}</th>
+                      <td>{{user.name}}</td>
+                      <td> <input type="checkbox" class="form-check-input" id="btncheck-{{ user.userid }}" name="userids" value="{{ user.userid }}"></td>
+                      </tr>
+                      {%endfor%}
+                    </tbody>
+                  </table>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="submit"  id="yourSubmitBtn" class="btn btn-primary">ADD</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+   
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+       
+        <strong class="me-auto">SafaarPE</strong>
+        <small>11 mins ago</small>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">
+        Setlled UP!!
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast1" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="toast-header">
+        
+        <strong class="me-auto">SafarPe</strong>
+        <small>11 mins ago</small>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">
+        You have successfully paid!!
+      </div>
+    </div>
+  </div>
+
+  
+  
+  </body> 
+<script>
+
+
+window.addEventListener("load", function () {
+  console.log("Window loaded successfully.");
+
+  let loggedInUserId = "{{ request.session.userid }}";  
+  console.log(loggedInUserId);
+  let admin="{{request.session.admin}}"
+  console.log(loggedInUserId);
+
+
+  const toast1 = document.getElementById('payto')
+  const toastLiveExample1 = document.getElementById('liveToast1')
+  
+  if (toast1) {
+    const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample)
+    toast1.addEventListener('click', () => {
+      toastBootstrap.show()
+    })
+  }
+
+document.querySelectorAll("[id^=add-]").forEach(button => {
+    let userId = button.id.split("-")[1];  // Extract user ID from "add-USERID"
+
+    if (userId !== loggedInUserId) {
+        button.disabled = true;  // Disable for other users
+    } else {
+        button.disabled = false; // Enable for logged-in user
+    }
+});
+
+document.querySelectorAll("[id^=admin-]").forEach(button => {
+    let userId = button.id.split("-")[1];  // Extract user ID from "admin-USERID"
+
+    if (userId !== loggedInUserId && !admin) {
+        button.disabled = true;  // Disable for other users
+    } else {
+        button.disabled = false; // Enable for logged-in user
+    }
+});
+});
+
+//document.getElementById("admin-1").addEventListener("click", toastFunc);
+document.querySelectorAll("[id^=admin-]").forEach(button => {
+  button.addEventListener("click", toastFunc);
+});
+
+function toastFunc() {
+  //alert(10);
+  const adminButtons = document.querySelectorAll("[id^=admin-]");
+  conssole.log(adminButtons);
+  const toastLiveExample = document.getElementById('liveToast');
+  const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample);
+  
+  adminButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const userId = button.id.split("-")[1];
+      console.log("Admin button clicked for user:", userId);
+      toastBootstrap.show();
+    });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const adminButtons = document.querySelectorAll("[id^=admin-]");
+  const toastLiveExample = document.getElementById('liveToast');
+  const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample);
+
+  adminButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const userId = button.id.split("-")[1];
+      console.log("Admin button clicked for user:", userId);
+      toastBootstrap.show();
+    });
+  });
+});
+
+// Select all buttons with IDs that start with "add-"
+document.querySelectorAll("[id^=add-]").forEach(button => {
+  button.addEventListener("click", function () {
+      // Extract user ID from button ID (e.g., "add-21" -> "21")
+      let userId = this.getAttribute("id").split("-")[1]; 
+      
+      // Log to confirm correct user selection
+      console.log("Opening modal for user:", userId);
+
+      // Open modal only for this button click
+      let modal = new bootstrap.Modal(document.getElementById("addpay"));
+      modal.show();
+  });
+});
+
+window.addEventListener("load", function () {
+  console.log("Window loaded successfully.");
+
+  // Get logged-in user ID from Django session (ensure it’s passed correctly in template)
+  let loggedInUserId = "{{ request.session.userid|default:'' }}".trim();  
+  console.log("Logged-in User ID:", loggedInUserId);
+
+  document.querySelectorAll("[id^=pay-]").forEach(button => {
+    let userId = button.id.split("-")[1];  // Extract user ID from "pay-USERID"
+
+    if (userId !== loggedInUserId) {
+        button.disabled = true;  // Disable for other users
+    } else {
+        button.disabled = false;  // Enable for logged-in user
+    }
+  });
+
+  // Attach event listener for opening modal
+ 
+});
+
+
+document.getElementById("grp").addEventListener("click", myFunction);
+
+  function myFunction() {
+    const modal = new bootstrap.Modal(document.getElementById('enterGrp'));
+    modal.show();
+  }
+  
+  document.addEventListener("DOMContentLoaded", function() {
+    let button = document.getElementById("add-{{ admin }}");
+    if (button) {
+        button.style.display = "block";  // Show when needed
+    }
+    else{
+      button.display="none";
+    }
+});
+
+document.getElementById("settleUpBtn").addEventListener("click", function () {
+  fetch("/make_payment/", { method: "POST" })  
+      .then(response => response.json())
+      .then(data => {
+          console.log("Response received:", data);  // Debugging
+
+          if (data.temp === 1) {  
+              var toastElement = document.getElementById("liveToast");
+              if (toastElement) {
+                  var toast = new bootstrap.Toast(toastElement);
+                  toast.show(); // Show the toast
+              } else {
+                  console.error("Toast element not found!");
+              }
+          }
+      })
+      .catch(error => console.error("Error fetching payment status:", error));
+});
+
+document.getElementById("yourSubmitBtn").addEventListener("click", function () {
+  const selectedIds = Array.from(document.querySelectorAll("input[name='userids[]']:checked"))
+                           .map(checkbox => checkbox.value);
+
+  console.log("Selected User IDs:", selectedIds);
+
+  // You can now send this list via fetch/ajax or just use it as needed
+});
+
+const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => 
+  new bootstrap.Tooltip(tooltipTriggerEl)
+)
+
+
+
+window.addEventListener('DOMContentLoaded', (event) => {
+  const toastLive = document.getElementById('liveToast');
+  const toast = new bootstrap.Toast(toastLive);
+  toast.show();
+});
+</script>
+</script>
+
+</html>

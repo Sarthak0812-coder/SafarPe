@@ -1,0 +1,62 @@
+body {
+    background-color: #f8f9fa;
+    height: 100vh;
+
+    width: 100vw;
+}
+.card {
+    border-radius: 10px;
+    background: white;
+    
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    height: 30%;
+}
+footer {
+    background-color: #e9ecef;
+}
+#nav{
+    height: 10%;
+}
+#crd{
+    margin-top:2.5%;
+    
+    overflow: hidden;
+}
+.mini {
+   margin-right:20px;
+   box-shadow: 1px 2px 4px 1px rgba(0, 0, 0, 0.3);
+    animation: scroll 8s linear infinite;
+}
+
+@keyframes scroll {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(-100%);
+    }
+}
+P{
+    padding-top: 5px;
+    font-size: 1.24rem;
+   
+}
+#atu {
+    font-weight:450;
+}
+.card-title {
+    font-weight: bold;
+}
+#mem{
+    margin-right: 5%;
+    width:20%;
+    
+}
+.container{
+    margin-left: 5%;
+    font-size: 20px;
+
+}

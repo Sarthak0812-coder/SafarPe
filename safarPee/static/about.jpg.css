@@ -1,0 +1,63 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+}
+
+.about-container {
+    width: 80%;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-banner {
+    background: url("{% static 'about_us_img.jpg' %}") no-repeat center center/cover;
+
+    height: 200px; /* Adjust height as needed */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    font-size: 2.5em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+
+.company-info {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.about-content {
+    padding: 20px;
+}
+
+.about-content h3 {
+    color: #333;
+    border-bottom: 2px solid #f4b400;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+.about-content p {
+    color: #555;
+    line-height: 1.6;
+}
+
+.website-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #f4b400;
+    text-decoration: none;
+}
+
+.website-link:hover {
+    text-decoration: underline;
+}

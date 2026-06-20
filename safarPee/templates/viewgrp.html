@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Safar-PE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+  </head>
+  <body>
+   
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" id="nav">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="{% url 'index' %}" id="Safar">Safar-पे</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <div id="sg" style="margin-left:30%;"> 
+            <ul class="navbar-nav me-auto mb-0 ">
+              <li class="nav-item ms-3">
+                <a class="nav-link active" aria-current="page" href="{% url 'index' %}" id="Home">Home</a>
+              </li>
+              <li class="nav-item ms-3">
+                <a class="nav-link active" href="{% url 'about' %}">About</a>
+              </li>
+              
+            </div>
+            {% if request.session.is_logged_in %}
+            <div style="margin-left:40%;">
+              <ul class="navbar-nav" >
+                <li class="nav-item dropdown">
+                    <button class="btn btn-dark dropdown-toggle" id="para" data-bs-toggle="dropdown" aria-expanded="false" >
+                        Welcome, {{ request.session.username }}!
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-dark">
+                        <li>
+                            <form action="{% url 'logout' %}" method="POST">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-secondary btn-sm" style="margin-left:30%;">Logout</button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+          <div>
+            {% else %}
+            <div class="btn-group" role="group" aria-label="Basic example">
+              <button type="button" class="btn btn-secondary" id="bt1" onclick="location.href='{% url 'login' %}'">Login</button>
+              <button type="button" class="btn btn-secondary" id="bt2" onclick="location.href='{% url 'signup' %}'">Sign Up</button>  
+            </div>
+            {% endif %}
+
+
+          </div>
+        </div>
+      </nav>  
+      {% if allgrp %}
+          {% for i in allgrp %}
+              <div class="col-md-10" style="margin-top:1%; margin-left: 5%;">
+                  <div class="card p-3 d-flex align-items-center flex-row" style="margin-left:10%;">
+                    <span class="me-auto" style="font-size:20px;">#  {{ i.grpid }} {{ i.grpname }}</span>
+                    
+                    
+                    <form action="{% url 'plantrip' %}" method="POST">
+                      {% csrf_token %}
+                      <input type="hidden" name="gid" value="{{ i.grpid }}">
+                      <button type="submit" class="btn btn-outline-dark " id="grp-{{i.grpid}}" >VIEW </button>
+                    </form>
+                     
+                      
+                  </div>
+              </div> 
+              <br>
+          {% endfor %}
+          {% endif %}
+          <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous"></script>
+  </body>
+  <script>
+    window.addEventListener("load", function () {
+      console.log("Window loaded successfully.");
+    
+      // Get logged-in user ID from Django session (ensure it’s passed correctly in template)
+      let loggedInUserId = "{{ request.session.userid|default:'' }}".trim();  
+      console.log("Logged-in User ID:", loggedInUserId);
+    
+      document.querySelectorAll("[id^=pay-]").forEach(button => {
+        let userId = button.id.split("-")[1];  // Extract user ID from "pay-USERID"
+    
+        if (userId !== loggedInUserId) {
+            button.disabled = true;  // Disable for other users
+        } else {
+            button.disabled = false;  // Enable for logged-in user
+        }
+      });</script>
+</html>

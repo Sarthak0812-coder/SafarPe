@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {% load static %} 
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Safar-PE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{% static 'login.css' %}" rel="stylesheet">
+  </head>
+  <body>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    {%if messages%}
+    {%for i in messages%}
+    
+    <div class="alert alert-danger alert-dismissible fade show" role="alert" style="margin-top : 2%; width:95%; margin-left:2%;" >
+      <strong>{{i}}</strong> Try Again!!
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {%endfor%}
+    {%endif %}
+
+    <div class="container">
+      <form id="form" method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+          <label for="exampleInputEmail1" class="form-label">Email address</label>
+          <input type="email" name="Email" class="form-control" id="exampleInputEmail1" placeholder="Enter your Email">
+        </div>
+
+        <div class="mb-3">
+          <label for="exampleInputPassword1" class="form-label">Password</label>
+          <input type="password" name="Password" class="form-control" id="pass" placeholder="Enter Password">
+        </div>
+
+          <button  class="btn btn-dark" type="submit" id="submit" disabled> Get OTP</button>
+         
+      </form>
+      
+      {% if request.session.email %}
+      <form method="POST" action="{% url 'verify_otp' %}">
+          {% csrf_token %}
+          <input type="hidden" name="email" value="{{ request.session.email }}">
+          <div style="margin-left:2%;">
+          <label for="exampleInput" class="form-label" style="padding-top:1%;">Enter OTP</label>
+          <input type="text" class="form-control" name="otp" placeholder="Enter OTP" style="padding-top:1%; padding " required>
+          <div style="margin-top:1%; display: flex;  justify-content: center;">
+          <button type="submit"  name = "submit_verify" class="btn btn-outline-dark ">Verify OTP and Login</button>
+          <div>
+      </form>
+      {% endif %}
+      
+    </div>
+  </div>
+    <script>
+
+      // Function to validate input fields
+      function validate() {
+          let pass = document.getElementById("pass").value;
+          let email = document.getElementById("exampleInputEmail1").value;
+          let submitBtn = document.getElementById("submit");
+
+          // Check if both fields are filled
+          if (pass.trim() === "" || email.trim() === "") {
+              submitBtn.disabled = true; // Keep the button disabled
+          } else {
+              submitBtn.disabled = false;
+              
+             // Enable button
+          }
+      }
+      
+      // Attach event listeners to input fields
+      document.getElementById("pass").addEventListener("input", validate);
+      document.getElementById("exampleInputEmail1").addEventListener("input", validate);
+
+
+    </script>
+
+
+    <script>
+
+      
+      document.querySelector("form").addEventListener("submit_verify", function (event) {
+        event.preventDefault(); // Prevent default form submission
+    
+        let formData = new FormData(this);
+    
+        fetch("/send-otp/", {
+          alert(10);
+            method: "POST",
+            body: formData,
+        })
+        .then(response => response.json())
+        .then(data => {
+          alert(20);
+            if (data.redirect_url) {
+                window.location.href = data.redirect_url; // Redirect manually
+            }
+        });
+    });
+
+
+    </script>
+
+
+  </body>
+</html>

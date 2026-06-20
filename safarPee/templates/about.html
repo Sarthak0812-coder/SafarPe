@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safar-PE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{% static 'about.css' %}" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" id="nav">
+        <div class="container">
+            <a class="navbar-brand" href="#">SAFAR-पे</a>
+        </div>
+        <div>
+          <ul>
+        <li class="nav-item ms-3">
+          <a class="nav-link active" aria-current="page" href="{% url 'index' %}" id="Home">Home</a>
+        </li>
+        <li class="nav-item ms-3">
+          <a class="nav-link active" href="{% url 'about' %}">About</a>
+        </li>
+      </ul>
+      </div>
+        <div id="mem">
+        {% if request.session.is_logged_in %}
+        <ul class="navbar-nav">
+          <li class="nav-item dropdown">
+              <button class="btn btn-dark dropdown-toggle" id="para" data-bs-toggle="dropdown" aria-expanded="false" >
+                  Welcome, {{ request.session.username }}!
+              </button>
+              <ul class="dropdown-menu dropdown-menu-dark">
+                  <li>
+                      <form action="{% url 'logout' %}" method="POST">
+                          {% csrf_token %}
+                          <button type="submit" class="btn btn-secondary btn-sm" style="margin-left:35%;">Logout</button>
+                      </form>
+                  </li>
+              </ul>
+          </li>
+      </ul>
+        {% else %}
+        <div class="btn-group" role="group" aria-label="Basic example">
+          <button type="button" class="btn btn-secondary" id="bt1" onclick="location.href='{% url 'login' %}'">Login</button>
+          <button type="button" class="btn btn-secondary" id="bt2" onclick="location.href='{% url 'signup' %}'">Sign Up</button>  
+        </div>
+        {% endif %}
+      </div>
+    </nav>
+
+    
+    <div class="container mt-5 ">
+        <div class="card shadow-lg">
+            <div class="card-body text-center">
+                <h1 class="card-title">About Us</h1>
+                <hr>
+                <div id="crd">
+                  <div class="d-flex justify-content-evenly">
+                    <div class="mini" style="width:60%;">
+                      <img src="{% static 'sarthak.jpeg' %}"  class="card-img-top" alt="..." style="height:50%; width:100%;">
+                      <div class="card-body">
+                        <h5 class="card-title">SARTHAK GHADGE</h5>
+                        <p class="card-text"> "I build secure, scalable, and efficient backend systems that keep applications running smoothly."</p>
+                      </div>
+                    </div>
+                    <div class="mini" style="width:60%;">
+                      <img src="{% static 'atharva.JPG' %}" class="card-img-top" alt="..."  style="height:50%; width:100%;">
+                      <div class="card-body">
+                        <h5 class="card-title">ATHARVA SHINDE</h5>
+                        <p class="card-text">"I craft responsive, user-friendly interfaces that bring designs to life."</p>
+                      
+                      </div>
+                    </div>
+                    <div class="mini" style="width:60%;">
+                      <img src="{% static 'blessina.jpeg' %}" class="card-img-top" alt="..." style="height:50%; width:100%;">
+                      <div class="card-body">
+                        <h5 class="card-title">BLESSINA </h5>
+                        <p class="card-text"> "I design and develop sleek, responsive interfaces for seamless user experiences."</p>
+                      </div>
+                    </div>
+                    <div class="mini" style="width:60%;">
+                      <img src="{% static 'alice.jpg' %}" class="card-img-top" alt="..." style="height:50%; width:100%;">
+                      <div class="card-body">
+                        <h5 class="card-title">ALICE DMELLO</h5>
+                        <p class="card-text"> "I build scalable backends with efficient APIs for seamless data fetching."</p>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <hr>
+                <div id="atu">
+                <p class="card-text">Welcome to our company! We are dedicated to providing the best services to our customers.</p>
+                <p class="card-text">Our team is passionate about innovation and excellence. We strive to exceed expectations and deliver outstanding results.</p>
+                <p class="card-text">Join us on our journey as we continue to grow and make a positive impact!</p>
+                </div
+            </div>
+        </div>
+    </div>
+    
+    <footer class="bg-light text-center py-3 mt-5">
+        <p>&copy; 2025 Our Company. All rights reserved.</p>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
