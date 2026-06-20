@@ -39,7 +39,7 @@
                 data-bs-custom-class="custom-tooltip"
                 data-bs-title="Convert ur currency"> Converter ₹</a>
               </li>
-              
+              </ul>
             </div>
             {% if request.session.is_logged_in %}
             <div style="margin-left:25%;">
@@ -58,7 +58,7 @@
                     </ul>
                 </li>
             </ul>
-          <div>
+          </div>
             {% else %}
             <div class="btn-group" role="group" aria-label="Basic example">
               <button type="button" class="btn btn-secondary" id="bt1" onclick="location.href='{% url 'login' %}'">Login</button>
@@ -94,7 +94,7 @@
               {% endif %}
             </p>
             <p class="card-text">
-              <large class="text-muted">{{ i.time }}</large>
+              <small class="text-muted">{{ i.time }}</small>
             </p>
            
           </div>

@@ -143,7 +143,7 @@
       <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
         <span class="carousel-control-next-icon" aria-hidden="true"></span>
         <span class="visually-hidden">Next</span>
-      </div>
+      </button>
     </div>
     {% comment %} </div>
     <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
@@ -163,7 +163,7 @@
   <div id="crd">
     <div class="d-flex justify-content-evenly">
       <div class="card" style="width: 25%;">
-        <img src="{% static 'CARD1.jpeg' %}"  class="card-img-top" alt="...">
+        <img src="{% static 'CARD1.jpeg' %}"  class="card-img-top" alt="Dudhsagar Falls">
         <div class="card-body">
           <h5 class="card-title">DOODHSAGAR FALLS</h5>
           <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's
@@ -172,7 +172,7 @@
         </div>
       </div>
       <div class="card" style="width:25%;">
-        <img src="{% static 'Card2.jpeg' %}" class="card-img-top" alt="...">
+        <img src="{% static 'Card2.jpeg' %}" class="card-img-top" alt="Jaipur City">
         <div class="card-body">
           <h5 class="card-title">JAIPUR CITY</h5>
           <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's
@@ -181,7 +181,7 @@
         </div>
       </div>
       <div class="card" style="width:25%;">
-        <img src="{% static 'CARD3.jpg' %}" class="card-img-top" alt="...">
+        <img src="{% static 'CARD3.jpg' %}" class="card-img-top" alt="Kerala Backwaters">
         <div class="card-body">
           <h5 class="card-title">KERELA BACKWATERS</h5>
           <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's
@@ -323,11 +323,15 @@
     const modall= new bootstrap.Modal(document.getElementById('makegrpmodal'));
     modall.show();
   }
-  document.getElementById("para").addEventListener("click", para);
+  const paraButton = document.getElementById("para");
+  if (paraButton) {
+    paraButton.addEventListener("click", para);
+  }
+
   function para() {
     const dropdownButton = document.getElementById('para');
     if (dropdownButton) {
-        const dropdown = new bootstrap.Dropdown(para);
+        const dropdown = new bootstrap.Dropdown(dropdownButton);
         dropdown.show();
     }
 }

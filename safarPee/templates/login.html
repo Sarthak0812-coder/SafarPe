@@ -45,11 +45,12 @@
           {% csrf_token %}
           <input type="hidden" name="email" value="{{ request.session.email }}">
           <div style="margin-left:2%;">
-          <label for="exampleInput" class="form-label" style="padding-top:1%;">Enter OTP</label>
-          <input type="text" class="form-control" name="otp" placeholder="Enter OTP" style="padding-top:1%; padding " required>
-          <div style="margin-top:1%; display: flex;  justify-content: center;">
-          <button type="submit"  name = "submit_verify" class="btn btn-outline-dark ">Verify OTP and Login</button>
-          <div>
+            <label for="otpInput" class="form-label" style="padding-top:1%;">Enter OTP</label>
+            <input type="text" class="form-control" id="otpInput" name="otp" placeholder="Enter OTP" style="padding-top:1%;" required>
+            <div style="margin-top:1%; display: flex; justify-content: center;">
+              <button type="submit" name="submit_verify" class="btn btn-outline-dark">Verify OTP and Login</button>
+            </div>
+          </div>
       </form>
       {% endif %}
       
@@ -79,33 +80,6 @@
 
 
     </script>
-
-
-    <script>
-
-      
-      document.querySelector("form").addEventListener("submit_verify", function (event) {
-        event.preventDefault(); // Prevent default form submission
-    
-        let formData = new FormData(this);
-    
-        fetch("/send-otp/", {
-          alert(10);
-            method: "POST",
-            body: formData,
-        })
-        .then(response => response.json())
-        .then(data => {
-          alert(20);
-            if (data.redirect_url) {
-                window.location.href = data.redirect_url; // Redirect manually
-            }
-        });
-    });
-
-
-    </script>
-
 
   </body>
 </html>

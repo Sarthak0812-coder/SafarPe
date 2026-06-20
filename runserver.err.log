@@ -1,0 +1,105 @@
+[20/Jun/2026 11:03:16] "GET / HTTP/1.1" 200 10970
+[20/Jun/2026 11:03:16,265] - Broken pipe from ('127.0.0.1', 64447)
+[20/Jun/2026 11:08:26] "GET / HTTP/1.1" 200 10970
+[20/Jun/2026 11:08:26,216] - Broken pipe from ('127.0.0.1', 58476)
+[20/Jun/2026 11:14:15] "GET / HTTP/1.1" 200 10970
+[20/Jun/2026 11:14:15] "GET /static/index.css HTTP/1.1" 200 996
+[20/Jun/2026 11:14:15] "GET /static/CARO1.jpg HTTP/1.1" 200 496170
+[20/Jun/2026 11:14:15] "GET /static/Carosel1.jpg HTTP/1.1" 200 635151
+[20/Jun/2026 11:14:15] "GET /static/CARO3.jpg HTTP/1.1" 200 294556
+[20/Jun/2026 11:14:15] "GET /static/CARD1.jpeg HTTP/1.1" 200 164363
+[20/Jun/2026 11:14:15] "GET /static/Card2.jpeg HTTP/1.1" 200 498884
+[20/Jun/2026 11:14:15] "GET /static/CARD3.jpg HTTP/1.1" 200 309872
+Not Found: /favicon.ico
+[20/Jun/2026 11:14:16] "GET /favicon.ico HTTP/1.1" 404 7347
+[20/Jun/2026 11:15:18] "GET / HTTP/1.1" 200 10970
+[20/Jun/2026 11:15:34] "GET / HTTP/1.1" 200 10970
+[20/Jun/2026 11:15:34] "GET /static/index.css HTTP/1.1" 200 996
+[20/Jun/2026 11:15:34] "GET /static/CARO1.jpg HTTP/1.1" 200 496170
+[20/Jun/2026 11:15:34] "GET /static/CARD1.jpeg HTTP/1.1" 200 164363
+[20/Jun/2026 11:15:34] "GET /static/CARO3.jpg HTTP/1.1" 200 294556
+[20/Jun/2026 11:15:34] "GET /static/CARD3.jpg HTTP/1.1" 200 309872
+[20/Jun/2026 11:15:34] "GET /static/Carosel1.jpg HTTP/1.1" 200 635151
+[20/Jun/2026 11:15:34] "GET /static/Card2.jpeg HTTP/1.1" 200 498884
+Not Found: /favicon.ico
+[20/Jun/2026 11:15:36] "GET /favicon.ico HTTP/1.1" 404 7347
+[20/Jun/2026 11:15:37] "GET /login/ HTTP/1.1" 200 2162
+[20/Jun/2026 11:15:37] "GET /static/login.css HTTP/1.1" 200 582
+[20/Jun/2026 11:15:37] "GET /static/login_page.jpg HTTP/1.1" 200 275663
+[20/Jun/2026 11:15:41] "GET /signup/ HTTP/1.1" 200 3916
+[20/Jun/2026 11:15:41] "GET /static/signup.css HTTP/1.1" 200 663
+[20/Jun/2026 11:15:41] "GET /static/ss.png HTTP/1.1" 200 1247580
+[20/Jun/2026 11:16:00] "POST /signup/ HTTP/1.1" 302 0
+[20/Jun/2026 11:16:00] "GET /login/ HTTP/1.1" 200 2162
+[20/Jun/2026 11:16:13] "POST /login/ HTTP/1.1" 200 2942
+[20/Jun/2026 11:16:35] "POST /verify-otp/ HTTP/1.1" 302 0
+[20/Jun/2026 11:16:35] "GET / HTTP/1.1" 200 11415
+[20/Jun/2026 11:16:44] "GET /about/ HTTP/1.1" 200 4759
+[20/Jun/2026 11:16:45] "GET /static/about.css HTTP/1.1" 200 931
+[20/Jun/2026 11:16:45] "GET /static/blessina.jpeg HTTP/1.1" 200 57997
+[20/Jun/2026 11:16:45] "GET /static/sarthak.jpeg HTTP/1.1" 200 188335
+[20/Jun/2026 11:16:45] "GET /static/alice.jpg HTTP/1.1" 200 138802
+[20/Jun/2026 11:16:45] "GET /static/atharva.JPG HTTP/1.1" 200 1302568
+[20/Jun/2026 11:16:56] "POST /allgrp/ HTTP/1.1" 200 3327
+[20/Jun/2026 11:17:11] "POST /modal2/ HTTP/1.1" 302 0
+[20/Jun/2026 11:17:11] "GET /plantrip/ HTTP/1.1" 200 15072
+[20/Jun/2026 11:17:11] "GET /static/plantrip.css HTTP/1.1" 200 402
+[20/Jun/2026 11:17:11] "GET /static/add.png HTTP/1.1" 200 823
+[20/Jun/2026 11:17:22] "POST /allgrp/ HTTP/1.1" 200 4188
+[20/Jun/2026 11:17:24] "POST /plantrip/ HTTP/1.1" 200 15072
+[20/Jun/2026 11:17:27] "POST /allgrp/ HTTP/1.1" 200 4188
+[20/Jun/2026 11:17:29] "GET /about/ HTTP/1.1" 200 4759
+[20/Jun/2026 11:18:05] "POST /allgrp/ HTTP/1.1" 200 4188
+[20/Jun/2026 11:18:09] "POST /plantrip/ HTTP/1.1" 200 15072
+[20/Jun/2026 11:18:14] "POST /description/ HTTP/1.1" 200 3861
+[20/Jun/2026 11:18:16] "GET /converter/ HTTP/1.1" 200 3193
+[20/Jun/2026 11:18:16] "GET /static/app.js HTTP/1.1" 200 2393
+[20/Jun/2026 11:18:16] "GET /static/codes.js HTTP/1.1" 200 2571
+[20/Jun/2026 11:18:16] "GET /static/converter.css HTTP/1.1" 200 1473
+[20/Jun/2026 11:18:16] "GET /static/converter.jpg HTTP/1.1" 200 25198
+[20/Jun/2026 11:18:20] "POST /description/ HTTP/1.1" 200 3861
+[20/Jun/2026 11:18:23] "GET /about/ HTTP/1.1" 200 4759
+[20/Jun/2026 11:18:31] "GET / HTTP/1.1" 200 11415
+[20/Jun/2026 11:18:55] "GET /about/ HTTP/1.1" 200 4759
+[20/Jun/2026 11:19:00] "POST /allgrp/ HTTP/1.1" 200 4188
+[20/Jun/2026 11:19:03] "POST /allgrp/ HTTP/1.1" 200 4188
+[20/Jun/2026 11:20:18] "GET /about/ HTTP/1.1" 200 4759
+[20/Jun/2026 11:20:24] "GET /about/ HTTP/1.1" 200 4759
+[20/Jun/2026 11:20:26] "GET /about/ HTTP/1.1" 200 4759
+[20/Jun/2026 11:20:28] "POST /allgrp/ HTTP/1.1" 200 4188
+[20/Jun/2026 11:20:46] "GET /about/ HTTP/1.1" 200 4759
+[20/Jun/2026 11:20:48] "GET /about/ HTTP/1.1" 200 4759
+[20/Jun/2026 11:20:53] "POST /logout/ HTTP/1.1" 200 10970
+[20/Jun/2026 11:20:55] "POST /allgrp/ HTTP/1.1" 200 2743
+Internal Server Error: /logout/
+Traceback (most recent call last):
+  File "C:\Users\pasha\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\pasha\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\base.py", line 204, in _get_response
+    self.check_response(response, callback)
+  File "C:\Users\pasha\AppData\Local\Programs\Python\Python311\Lib\site-packages\django\core\handlers\base.py", line 332, in check_response
+    raise ValueError(
+ValueError: The view safarPee.views.logout didn't return an HttpResponse object. It returned None instead.
+[20/Jun/2026 11:20:59] "GET /logout/ HTTP/1.1" 500 66317
+[20/Jun/2026 11:21:04] "GET / HTTP/1.1" 200 10970
+[20/Jun/2026 11:21:06] "GET /login/ HTTP/1.1" 200 2162
+[20/Jun/2026 11:21:20,890] - Broken pipe from ('127.0.0.1', 61227)
+[20/Jun/2026 11:21:21] "POST /login/ HTTP/1.1" 200 2942
+[20/Jun/2026 11:21:36] "POST /verify-otp/ HTTP/1.1" 302 0
+[20/Jun/2026 11:21:36] "GET /login/ HTTP/1.1" 200 3252
+[20/Jun/2026 11:21:48] "POST /verify-otp/ HTTP/1.1" 302 0
+[20/Jun/2026 11:21:48] "GET / HTTP/1.1" 200 11415
+[20/Jun/2026 11:21:53] "POST /allgrp/ HTTP/1.1" 200 4188
+[20/Jun/2026 11:21:55] "POST /plantrip/ HTTP/1.1" 200 15072
+[20/Jun/2026 11:22:11] "POST /add/ HTTP/1.1" 302 0
+[20/Jun/2026 11:22:11] "GET /plantrip/ HTTP/1.1" 200 15383
+[20/Jun/2026 11:22:15] "POST /transaction/ HTTP/1.1" 200 15027
+[20/Jun/2026 11:22:15] "GET /static/wallet%20(1).png HTTP/1.1" 200 1336
+[20/Jun/2026 11:22:28] "GET /plantrip/ HTTP/1.1" 200 15072
+[20/Jun/2026 11:22:31] "POST /dopay/ HTTP/1.1" 302 0
+[20/Jun/2026 11:22:31] "GET /make_payment/ HTTP/1.1" 302 0
+[20/Jun/2026 11:22:31] "GET /plantrip/ HTTP/1.1" 200 15385
+[20/Jun/2026 11:22:36] "POST /transaction/ HTTP/1.1" 200 15027
+[20/Jun/2026 11:22:51] "GET /converter/ HTTP/1.1" 200 3193
+[20/Jun/2026 11:23:27] "GET /plantrip/ HTTP/1.1" 200 15072

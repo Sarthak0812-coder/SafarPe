@@ -10,10 +10,6 @@
 </head>
   <body>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.7/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark" id="nav">
         <div class="container-fluid">
           <a class="navbar-brand" href="{% url 'index' %}" id="Safar">Safar-पे</a>
@@ -44,7 +40,7 @@
                 data-bs-title="Convert ur currency"> Converter ₹</a>
               </li>
 
-              
+              </ul>
             </div>
             {% if request.session.is_logged_in %}
             <div style="margin-left:25%;">
@@ -63,7 +59,7 @@
                     </ul>
                 </li>
             </ul>
-          <div>
+          </div>
             {% else %}
             <div class="btn-group" role="group" aria-label="Basic example">
               <button type="button" class="btn btn-secondary" id="bt1" onclick="location.href='{% url 'login' %}'">Login</button>
@@ -318,7 +314,6 @@
   <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
     <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
       <div class="toast-header">
-        <img src="..." class="rounded me-2" alt="..." style="width:20px; height:20px;">
         <strong class="me-auto">Safar-Pe</strong>
         <small>Just now</small>
         <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
@@ -357,7 +352,7 @@
   </div>
 </div>
 {%endfor%}
-{%endif%} ''
+{%endif%}
 
   {% comment %} moddal for add expense {% endcomment %}
   <div class="modal fade" id="addpay" tabindex="-1" aria-labelledby="expModalLabel" aria-hidden="true">
@@ -435,7 +430,6 @@
 
   
   
-  </body> 
 <script>
 
 
@@ -452,7 +446,7 @@ window.addEventListener("load", function () {
   const toastLiveExample1 = document.getElementById('liveToast1')
   
   if (toast1) {
-    const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample)
+    const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample1)
     toast1.addEventListener('click', () => {
       toastBootstrap.show()
     })
@@ -487,7 +481,7 @@ document.querySelectorAll("[id^=admin-]").forEach(button => {
 function toastFunc() {
   //alert(10);
   const adminButtons = document.querySelectorAll("[id^=admin-]");
-  conssole.log(adminButtons);
+  console.log(adminButtons);
   const toastLiveExample = document.getElementById('liveToast');
   const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastLiveExample);
   
@@ -551,7 +545,10 @@ window.addEventListener("load", function () {
 });
 
 
-document.getElementById("grp").addEventListener("click", myFunction);
+const grpButton = document.getElementById("grp");
+if (grpButton) {
+  grpButton.addEventListener("click", myFunction);
+}
 
   function myFunction() {
     const modal = new bootstrap.Modal(document.getElementById('enterGrp'));
@@ -568,7 +565,9 @@ document.getElementById("grp").addEventListener("click", myFunction);
     }
 });
 
-document.getElementById("settleUpBtn").addEventListener("click", function () {
+const settleUpButton = document.getElementById("settleUpBtn");
+if (settleUpButton) {
+settleUpButton.addEventListener("click", function () {
   fetch("/make_payment/", { method: "POST" })  
       .then(response => response.json())
       .then(data => {
@@ -586,15 +585,19 @@ document.getElementById("settleUpBtn").addEventListener("click", function () {
       })
       .catch(error => console.error("Error fetching payment status:", error));
 });
+}
 
-document.getElementById("yourSubmitBtn").addEventListener("click", function () {
-  const selectedIds = Array.from(document.querySelectorAll("input[name='userids[]']:checked"))
+const submitButton = document.getElementById("yourSubmitBtn");
+if (submitButton) {
+submitButton.addEventListener("click", function () {
+  const selectedIds = Array.from(document.querySelectorAll("input[name='userids']:checked"))
                            .map(checkbox => checkbox.value);
 
   console.log("Selected User IDs:", selectedIds);
 
   // You can now send this list via fetch/ajax or just use it as needed
 });
+}
 
 const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
 const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => 
@@ -605,10 +608,12 @@ const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl =>
 
 window.addEventListener('DOMContentLoaded', (event) => {
   const toastLive = document.getElementById('liveToast');
-  const toast = new bootstrap.Toast(toastLive);
-  toast.show();
+  if (toastLive) {
+    const toast = new bootstrap.Toast(toastLive);
+    toast.show();
+  }
 });
 </script>
-</script>
 
+  </body>
 </html>

@@ -9,43 +9,68 @@
     <link href="{% static 'about.css' %}" rel="stylesheet">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" id="nav">
-        <div class="container">
-            <a class="navbar-brand" href="#">SAFAR-पे</a>
+     <nav class="navbar navbar-expand-lg navbar-dark bg-dark" id="nav">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="{% url 'index' %}" id="Safar">Safar-पे</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <div id="sg">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item ms-3">
+                <a class="nav-link active" aria-current="page" href="{% url 'index' %}" id="Home">Home</a>
+              </li>
+              <li class="nav-item ms-3">
+                <a class="nav-link active" href="{% url 'about' %}">About</a>
+              </li>
+              {% comment %} <li class="nav-item ms-3">
+                <a class="nav-link active" href="#">Plan Trip</a>
+                </li> {% endcomment %}
+                
+                <li class="nav-item ms-3">
+                  <form action="{% url 'allgrp' %}" method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-link active btn btn-link p-0" id="view" style="text-decoration: none; margin-top:10%;">
+                      View Group
+                    </button>
+                  </form>
+                </li>
+              <li class="nav-item dropdown">
+                <button class="btn btn-dark dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" >
+                  Make Group
+                </button>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                  <li><a class="dropdown-item" id="grp">Join a GRP</a></li>
+                  <li><a class="dropdown-item" id="makegrp">Make a grp</a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          {% if request.session.is_logged_in %}
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+                <button class="btn btn-dark dropdown-toggle" id="para" data-bs-toggle="dropdown" aria-expanded="false" >
+                    Welcome, {{ request.session.username }}!
+                </button>
+                <ul class="dropdown-menu dropdown-menu-dark">
+                    <li>
+                        <form action="{% url 'logout' %}" method="POST">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-secondary btn-sm">Logout</button>
+                        </form>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+          {% else %}
+          <div class="btn-group" role="group" aria-label="Basic example">
+            <button type="button" class="btn btn-secondary" id="bt1" onclick="location.href='{% url 'login' %}'">Login</button>
+            <button type="button" class="btn btn-secondary" id="bt2" onclick="location.href='{% url 'signup' %}'">Sign Up</button>  
+          </div>
+          {% endif %}
         </div>
-        <div>
-          <ul>
-        <li class="nav-item ms-3">
-          <a class="nav-link active" aria-current="page" href="{% url 'index' %}" id="Home">Home</a>
-        </li>
-        <li class="nav-item ms-3">
-          <a class="nav-link active" href="{% url 'about' %}">About</a>
-        </li>
-      </ul>
-      </div>
-        <div id="mem">
-        {% if request.session.is_logged_in %}
-        <ul class="navbar-nav">
-          <li class="nav-item dropdown">
-              <button class="btn btn-dark dropdown-toggle" id="para" data-bs-toggle="dropdown" aria-expanded="false" >
-                  Welcome, {{ request.session.username }}!
-              </button>
-              <ul class="dropdown-menu dropdown-menu-dark">
-                  <li>
-                      <form action="{% url 'logout' %}" method="POST">
-                          {% csrf_token %}
-                          <button type="submit" class="btn btn-secondary btn-sm" style="margin-left:35%;">Logout</button>
-                      </form>
-                  </li>
-              </ul>
-          </li>
-      </ul>
-        {% else %}
-        <div class="btn-group" role="group" aria-label="Basic example">
-          <button type="button" class="btn btn-secondary" id="bt1" onclick="location.href='{% url 'login' %}'">Login</button>
-          <button type="button" class="btn btn-secondary" id="bt2" onclick="location.href='{% url 'signup' %}'">Sign Up</button>  
-        </div>
-        {% endif %}
       </div>
     </nav>
 
@@ -58,14 +83,14 @@
                 <div id="crd">
                   <div class="d-flex justify-content-evenly">
                     <div class="mini" style="width:60%;">
-                      <img src="{% static 'sarthak.jpeg' %}"  class="card-img-top" alt="..." style="height:50%; width:100%;">
+                      <img src="{% static 'sarthak.jpeg' %}"  class="card-img-top" alt="Sarthak Ghadge" style="height:50%; width:100%;">
                       <div class="card-body">
                         <h5 class="card-title">SARTHAK GHADGE</h5>
                         <p class="card-text"> "I build secure, scalable, and efficient backend systems that keep applications running smoothly."</p>
                       </div>
                     </div>
                     <div class="mini" style="width:60%;">
-                      <img src="{% static 'atharva.JPG' %}" class="card-img-top" alt="..."  style="height:50%; width:100%;">
+                      <img src="{% static 'atharva.JPG' %}" class="card-img-top" alt="Atharva Shinde"  style="height:50%; width:100%;">
                       <div class="card-body">
                         <h5 class="card-title">ATHARVA SHINDE</h5>
                         <p class="card-text">"I craft responsive, user-friendly interfaces that bring designs to life."</p>
@@ -73,14 +98,14 @@
                       </div>
                     </div>
                     <div class="mini" style="width:60%;">
-                      <img src="{% static 'blessina.jpeg' %}" class="card-img-top" alt="..." style="height:50%; width:100%;">
+                      <img src="{% static 'blessina.jpeg' %}" class="card-img-top" alt="Blessina" style="height:50%; width:100%;">
                       <div class="card-body">
                         <h5 class="card-title">BLESSINA </h5>
                         <p class="card-text"> "I design and develop sleek, responsive interfaces for seamless user experiences."</p>
                       </div>
                     </div>
                     <div class="mini" style="width:60%;">
-                      <img src="{% static 'alice.jpg' %}" class="card-img-top" alt="..." style="height:50%; width:100%;">
+                      <img src="{% static 'alice.jpg' %}" class="card-img-top" alt="Alice Dmello" style="height:50%; width:100%;">
                       <div class="card-body">
                         <h5 class="card-title">ALICE DMELLO</h5>
                         <p class="card-text"> "I build scalable backends with efficient APIs for seamless data fetching."</p>
@@ -94,7 +119,7 @@
                 <p class="card-text">Welcome to our company! We are dedicated to providing the best services to our customers.</p>
                 <p class="card-text">Our team is passionate about innovation and excellence. We strive to exceed expectations and deliver outstanding results.</p>
                 <p class="card-text">Join us on our journey as we continue to grow and make a positive impact!</p>
-                </div
+                </div>
             </div>
         </div>
     </div>
